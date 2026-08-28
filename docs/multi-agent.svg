@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" width="1000" role="img" aria-label="Orchestrator fans out to eight writing agents with disjoint scopes, then a QA agent verifies consistency">
+  <style>
+    .box   { fill: #eef2f6; stroke: #1f6feb; stroke-width: 1.5; rx: 6; }
+    .lead  { fill: #0d1b2a; rx: 6; }
+    .qa    { fill: #0f9b8e; rx: 6; }
+    .t     { font: 14px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #0d1b2a; }
+    .tw    { font: 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #ffffff; }
+    .sub   { font: 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #ffffff; opacity: .85; }
+    .page  { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #6b7785; }
+    .cap   { font: 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #6b7785; }
+    .arrow { stroke: #1f6feb; stroke-width: 1.4; fill: none; }
+    .join  { stroke: #0f9b8e; stroke-width: 1.4; fill: none; }
+    @media (prefers-color-scheme: dark) {
+      .box  { fill: #161b22; stroke: #388bfd; }
+      .t    { fill: #e6edf3; }
+      .page { fill: #8b949e; }
+      .cap  { fill: #8b949e; }
+      .lead { fill: #1c2c3f; }
+      .arrow{ stroke: #388bfd; }
+    }
+  </style>
+
+  <rect class="lead" x="10" y="185" width="190" height="105"/>
+  <text class="tw"  x="105" y="223" text-anchor="middle">Orchestrator</text>
+  <text class="sub" x="105" y="248" text-anchor="middle">reads the repository</text>
+  <text class="sub" x="105" y="266" text-anchor="middle">and assigns scopes</text>
+
+  <g class="arrow">
+    <path d="M200 237 L318 32"/><path d="M200 237 L318 84"/><path d="M200 237 L318 136"/>
+    <path d="M200 237 L318 188"/><path d="M200 237 L318 240"/><path d="M200 237 L318 292"/>
+    <path d="M200 237 L318 344"/><path d="M200 237 L318 396"/>
+  </g>
+
+  <g>
+    <rect class="box" x="325" y="12"  width="400" height="40"/>
+    <text class="t"    x="345" y="37">README agent</text>
+    <text class="page" x="705" y="37" text-anchor="end">README.md</text>
+
+    <rect class="box" x="325" y="64"  width="400" height="40"/>
+    <text class="t"    x="345" y="89">Wiki agent</text>
+    <text class="page" x="705" y="89" text-anchor="end">Home.md</text>
+
+    <rect class="box" x="325" y="116" width="400" height="40"/>
+    <text class="t"    x="345" y="141">Data model agent</text>
+    <text class="page" x="705" y="141" text-anchor="end">Datamodel.md</text>
+
+    <rect class="box" x="325" y="168" width="400" height="40"/>
+    <text class="t"    x="345" y="193">Architecture agent</text>
+    <text class="page" x="705" y="193" text-anchor="end">Architettura.md</text>
+
+    <rect class="box" x="325" y="220" width="400" height="40"/>
+    <text class="t"    x="345" y="245">Evaluation agent</text>
+    <text class="page" x="705" y="245" text-anchor="end">Test-strategy.md</text>
+
+    <rect class="box" x="325" y="272" width="400" height="40"/>
+    <text class="t"    x="345" y="297">Governance &amp; risk agent</text>
+    <text class="page" x="705" y="297" text-anchor="end">Governance · Risk-management</text>
+
+    <rect class="box" x="325" y="324" width="400" height="40"/>
+    <text class="t"    x="345" y="349">Maintenance agent</text>
+    <text class="page" x="705" y="349" text-anchor="end">Manutenzione-progetto.md</text>
+
+    <rect class="box" x="325" y="376" width="400" height="40"/>
+    <text class="t"    x="345" y="401">Glossary agent</text>
+    <text class="page" x="705" y="401" text-anchor="end">Glossario.md</text>
+  </g>
+
+  <g class="join">
+    <path d="M725 32 H770"/><path d="M725 84 H770"/><path d="M725 136 H770"/><path d="M725 188 H770"/>
+    <path d="M725 240 H770"/><path d="M725 292 H770"/><path d="M725 344 H770"/><path d="M725 396 H770"/>
+    <path d="M770 32 V396"/>
+    <path d="M770 214 H812"/>
+  </g>
+  <path d="M806 214 l10 0 M810 209 l6 5 -6 5" stroke="#0f9b8e" stroke-width="1.4" fill="none"/>
+
+  <rect class="qa" x="818" y="182" width="172" height="88"/>
+  <text class="tw"  x="904" y="218" text-anchor="middle">QA agent</text>
+  <text class="sub" x="904" y="242" text-anchor="middle">verifies consistency</text>
+
+  <text class="cap" x="500" y="450" text-anchor="middle">Eight agents write, one verifies — disjoint write scopes, so no agent overwrites another's work.</text>
+</svg>

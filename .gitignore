@@ -1,3 +1,6 @@
 .DS_Store
 out/
 references/
+
+# sorgente diagramma (versione italiana) — pubblicato come docs/multi-agent.svg
+img.png

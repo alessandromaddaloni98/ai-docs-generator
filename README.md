@@ -48,6 +48,12 @@ Use the ai-docs-generator skill: publish the documentation.
 
 Complete generation defaults to multi-agent, one agent per page with disjoint write scopes. Narrower requests — one page, an update, a QA pass — stay single-agent.
 
+<p align="center">
+  <img src="docs/multi-agent.svg" alt="An orchestrator reads the repository and assigns one page to each of eight writing agents; a QA agent then verifies consistency across their output" width="100%">
+</p>
+
+Each agent owns exactly one output file. That is what makes the fan-out safe: parallel writers never touch the same page, so there is nothing to merge and nothing to overwrite. The QA agent runs last, over the assembled set, because consistency is a property of the whole — README and wiki agreeing on the stack, no fact stated twice in two versions.
+
 ## Templates
 
 `references/` is not shipped here. The skill expects one template per output page, each declaring its own sections through four markers: `[INSTRUCTION]` (what to extract), `[FORMAT]` (the exact expected shape), `[EXAMPLE]` (illustrative only, never copied into output), `[FALLBACK]` (the literal text to write when the information is not derivable).
