@@ -1,6 +1,8 @@
 .DS_Store
 out/
-references/
+
+# template locali dell'utente nella root — i template della skill vivono in ai-docs-generator/references/
+/references/
 
 # sorgente diagramma (versione italiana) — pubblicato come docs/multi-agent.svg
 img.png

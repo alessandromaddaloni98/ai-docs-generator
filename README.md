@@ -2,7 +2,7 @@
 
 An Agent Skill that generates a project's documentation — wiki pages and repository README — from the repository itself, applying a frozen set of Markdown templates.
 
-It is one file: [`SKILL.md`](SKILL.md). Drop it into your agent's skills directory, add a `references/` folder holding your own templates, and invoke it in natural language.
+It is one file: [`SKILL.md`](ai-docs-generator/SKILL.md), plus the template set it applies. Install it into Claude Code and invoke it in natural language.
 
 ## The intuition
 
@@ -32,6 +32,17 @@ Three further things follow from that stance, and they are most of the file's le
 
 The three modes — `generate`, `qa`, `publish` — are inferred from how you phrase the request, not from flags. The prompt carries only what the skill genuinely cannot know: the remote URL, once, the first time.
 
+## Install
+
+```bash
+git clone https://github.com/alessandromaddaloni98/ai-docs-generator.git
+cp -r ai-docs-generator/ai-docs-generator ~/.claude/skills/
+```
+
+That copies the skill directory — `SKILL.md` and its `references/` templates — into your personal skills folder. Restart Claude Code and it is available in any project. For a single project instead, copy it to `.claude/skills/` inside that repository.
+
+The bundled `references/` holds a generic starter set — one template per output page, covering the full default set. It is there so the skill runs out of the box; the sections are deliberately thin, and **replacing it with your own is the point**. That folder is the whole house style; see [Templates](#templates).
+
 ## Usage
 
 ```text
@@ -56,7 +67,7 @@ Each agent owns exactly one output file. That is what makes the fan-out safe: pa
 
 ## Templates
 
-`references/` is not shipped here. The skill expects one template per output page, each declaring its own sections through four markers: `[INSTRUCTION]` (what to extract), `[FORMAT]` (the exact expected shape), `[EXAMPLE]` (illustrative only, never copied into output), `[FALLBACK]` (the literal text to write when the information is not derivable).
+`references/` ships with a minimal starter set — enough to run, not enough to match your organization. The skill expects one template per output page, each declaring its own sections through four markers: `[INSTRUCTION]` (what to extract), `[FORMAT]` (the exact expected shape), `[EXAMPLE]` (illustrative only, never copied into output), `[FALLBACK]` (the literal text to write when the information is not derivable).
 
 Write your own set to match your organization's documentation, and declare the output language in the templates' operating rules.
 
